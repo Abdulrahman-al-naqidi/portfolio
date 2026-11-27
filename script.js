@@ -47,3 +47,22 @@ sections.forEach((s) => spy.observe(s));
 
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// CV download (PDF is stored base64-encoded and rebuilt in the browser)
+const cvBtn = document.getElementById('cvBtn');
+if (cvBtn) {
+  cvBtn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    try {
+      const b64 = (await (await fetch('assets/cv.b64')).text()).trim();
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Abdulrahman-Al-Naqidi-CV.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (err) {
+      window.location.href = 'mailto:saberabdelrahman81@gmail.com?subject=CV%20request';
+    }
+  });
+}
