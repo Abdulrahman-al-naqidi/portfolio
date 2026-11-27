@@ -157,10 +157,10 @@ body {
 .footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
 
 /* Reveal animation */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+html.js .reveal:not(.visible) { opacity: 0; transform: translateY(18px); }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, html.js .reveal:not(.visible) { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
 
