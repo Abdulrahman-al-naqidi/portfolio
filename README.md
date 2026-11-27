@@ -2,7 +2,7 @@
 
 Personal portfolio website for Abdulrahman Al-Naqidi, Network & Software Engineer.
 
-**Live:** https://abdulrahman-portfolio.vercel.app
+**Live:** https://portfolio-orcin-iota-49.vercel.app
 
 ## Stack
 
